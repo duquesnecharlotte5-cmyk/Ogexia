@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ogexia — Relance d'entretien et assistant IA pour les artisans</title>
+<meta name="description" content="Ogexia aide les artisans de 1 à 20 salariés à ne plus perdre de clients : relance automatique de l'entretien de chaudière à 79 €/mois, agent vocal qui répond pendant vos chantiers, automatisations sur mesure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#e8501f; --orange-dark:#c43f12; --orange-pale:#fff1ea;
+    --noir:#1c1c1e; --anthracite:#2b2b2e; --texte:#3a3a3d; --gris:#6e6e73;
+    --gris-clair:#f2f2f2; --ligne:#e3e3e3; --blanc:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--texte);background:var(--blanc);line-height:1.6;font-size:17px}
+  h1,h2,h3{font-family:'Archivo',sans-serif;color:var(--noir);line-height:1.12;letter-spacing:-.01em}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;padding:15px 28px;border-radius:8px;font-weight:600;transition:.2s}
+  .btn:hover{background:var(--orange-dark)}
+  .btn-ghost{background:transparent;color:var(--noir);border:2px solid var(--noir)}
+  .btn-ghost:hover{background:var(--noir);color:#fff}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:14px}
+  section{padding:90px 0}
+  .topbar{height:6px;background:var(--orange)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:'Archivo',sans-serif;font-size:26px;font-weight:900;color:var(--noir);text-decoration:none;letter-spacing:.04em}
+  .logo span{color:var(--orange)}
+  .nav ul{display:flex;gap:30px;list-style:none;align-items:center}
+  .nav ul a{text-decoration:none;font-size:15px;font-weight:500}
+  .nav ul a:hover{color:var(--orange)}
+  .nav .btn{padding:10px 18px;font-size:15px;color:#fff}
+  .burger{display:none;background:none;border:0;font-size:26px;color:var(--noir);cursor:pointer}
+
+  /* Hero */
+  .hero{padding:80px 0 100px;background:linear-gradient(180deg,#fff 0%,var(--gris-clair) 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+  .hero h1{font-size:clamp(38px,5.2vw,60px);font-weight:900;margin-bottom:22px}
+  .hero h1 em{color:var(--orange);font-style:normal}
+  .hero p.lead{font-size:19px;max-width:540px;margin-bottom:34px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-note{margin-top:18px;font-size:14px;color:var(--gris)}
+  .phone{background:var(--noir);border-radius:36px;padding:14px;max-width:340px;margin-left:auto;box-shadow:0 25px 60px rgba(0,0,0,.25)}
+  .screen{background:#fff;border-radius:26px;padding:22px 18px}
+  .screen .head{font-size:13px;color:var(--gris);text-align:center;margin-bottom:16px}
+  .screen .head b{display:block;color:var(--noir);font-size:15px}
+  .bubble{background:var(--gris-clair);border-radius:18px 18px 18px 4px;padding:13px 15px;font-size:14.5px;margin-bottom:12px}
+  .bubble a{color:#1a6fd6}
+  .alert{background:var(--orange-pale);border-left:4px solid var(--orange);border-radius:8px;padding:12px 14px;font-size:14px}
+  .alert b{color:var(--orange)}
+
+  /* Problèmes */
+  .center{text-align:center;max-width:740px;margin:0 auto 56px}
+  .center h2,.section-title{font-size:clamp(30px,3.8vw,44px);font-weight:800;margin-bottom:14px}
+  .pb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .pb-item{padding:30px;border-top:4px solid var(--noir);background:var(--gris-clair)}
+  .pb-item .ic{font-size:30px;margin-bottom:12px}
+  .pb-item h3{font-size:22px;margin-bottom:8px}
+
+  /* Offres */
+  .offres{background:var(--gris-clair)}
+  .offres-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .offre{background:var(--blanc);border-radius:12px;padding:36px 30px;display:flex;flex-direction:column;border:2px solid var(--ligne)}
+  .offre.star{border-color:var(--orange);position:relative;box-shadow:0 18px 40px rgba(232,80,31,.15)}
+  .offre.star::before{content:"Le plus demandé";position:absolute;top:-14px;left:28px;background:var(--orange);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:6px;letter-spacing:.04em}
+  .offre .pour{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);margin-bottom:8px}
+  .offre h3{font-size:26px;margin-bottom:8px}
+  .prix{font-family:'Archivo',sans-serif;font-size:44px;color:var(--noir);font-weight:900;margin:14px 0 2px}
+  .prix small{font-family:'Inter',sans-serif;font-size:15px;color:var(--gris);font-weight:500}
+  .prix-note{font-size:14px;color:var(--orange);font-weight:600}
+  .offre ul{list-style:none;margin:22px 0 28px;flex:1}
+  .offre li{padding:7px 0 7px 28px;position:relative;font-size:15.5px}
+  .offre li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:800}
+  .offre .btn{text-align:center}
+
+  /* Calcul */
+  .calcul-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .calcul-box{background:var(--orange-pale);border-left:6px solid var(--orange);padding:40px}
+  .calcul-box .big{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(28px,3.4vw,40px);color:var(--noir);margin:10px 0}
+  .calcul-box .big span{color:var(--orange)}
+
+  /* Étapes */
+  .etapes{background:var(--noir);color:#c9c9cc}
+  .etapes h2{color:#fff}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+  .step{counter-increment:s;border-top:3px solid #fff;padding-top:18px}
+  .step::before{content:counter(s);display:block;font-family:'Archivo',sans-serif;font-size:44px;font-weight:900;color:var(--orange);line-height:1;margin-bottom:12px}
+  .step h3{color:#fff;font-size:21px;margin-bottom:6px}
+
+  /* Duo */
+  .duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .duo-visual{display:flex;gap:18px}
+  .portrait{flex:1;aspect-ratio:3/4;border-radius:12px;background:var(--anthracite);display:flex;align-items:flex-end;padding:22px;color:#fff;font-family:'Archivo',sans-serif;font-size:22px;font-weight:800;position:relative;overflow:hidden}
+  .portrait::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--orange)}
+  .portrait small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:14px;opacity:.75}
+  .portrait:nth-child(2){margin-top:50px;background:#45454a}
+  #duo p{margin-bottom:16px}
+
+  /* FAQ */
+  .faq{background:var(--gris-clair)}
+  .faq-list{max-width:800px;margin:0 auto}
+  details{border-bottom:1px solid var(--ligne);padding:20px 0}
+  summary{cursor:pointer;font-weight:600;font-size:18px;color:var(--noir);list-style:none;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--orange);font-size:26px;line-height:1;font-weight:700}
+  details[open] summary::after{content:"−"}
+  details p{margin-top:12px}
+
+  /* Contact */
+  .contact-box{background:var(--orange);color:#fff;border-radius:16px;padding:70px 30px;text-align:center}
+  .contact-box h2{color:#fff;font-size:clamp(30px,4vw,46px);font-weight:900;margin-bottom:14px}
+  .contact-box p{max-width:560px;margin:0 auto 30px}
+  .contact-box .btn{background:var(--noir);color:#fff}
+  .contact-box .btn:hover{background:#000}
+  .contact-infos{margin-top:26px;font-size:15px}
+
+  footer{padding:36px 0;font-size:14px;color:var(--gris);border-top:1px solid var(--ligne)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+
+  @media(max-width:900px){
+    .hero-grid,.duo-grid,.calcul-grid{grid-template-columns:1fr}
+    .phone{margin:0 auto}
+    .pb-grid,.offres-grid{grid-template-columns:1fr}
+    .offres-grid{gap:34px}
+    .steps{grid-template-columns:1fr 1fr}
+    .nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:20px;border-bottom:1px solid var(--ligne)}
+    .nav ul.open{display:flex}
+    .burger{display:block}
+    section{padding:64px 0}
+  }
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">OGEXIA<span>.</span></a>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+    <ul>
+      <li><a href="#offres">Nos solutions</a></li>
+      <li><a href="#methode">Comment ça marche</a></li>
+      <li><a href="#duo">Qui sommes-nous</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a href="#contact" class="btn">Prendre rendez-vous</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">Pour les artisans de 1 à 20 salariés</span>
+      <h1>Vous êtes sur le chantier.<br><em>Ogexia s'occupe du reste.</em></h1>
+      <p class="lead">Vos clients oublient l'entretien de leur chaudière ? Nous le leur rappelons, à votre nom. Ils choisissent leur créneau en un clic, et le rendez-vous arrive chez vous sans que vous ayez rien fait.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn">Réserver un appel gratuit</a>
+        <a href="#offres" class="btn btn-ghost">Voir les tarifs</a>
+      </div>
+      <p class="hero-note">Mise en place offerte · Démarrage sous 15 jours</p>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="head"><b>Votre entreprise</b>SMS · maintenant</div>
+        <div class="bubble">Bonjour Martine, l'entretien annuel de votre chaudière arrive à échéance le 27 décembre. Votre entreprise vous propose 3 créneaux : <a>choisir mon créneau</a></div>
+        <div class="alert"><b>Nouveau RDV entretien</b><br>Martine · jeudi 9h00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLÈMES -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <span class="tag">Ce qui vous coûte des clients</span>
+      <h2>Vous le vivez sûrement chaque semaine</h2>
+    </div>
+    <div class="pb-grid">
+      <div class="pb-item"><div class="ic">🔥</div><h3>Des entretiens oubliés</h3><p>Personne n'a le temps de rappeler les clients un an après. Une partie ne revient pas, et finit chez un concurrent.</p></div>
+      <div class="pb-item"><div class="ic">📞</div><h3>Des appels manqués</h3><p>Sur le toit ou sous un évier, impossible de décrocher. Le client appelle le suivant sur Google.</p></div>
+      <div class="pb-item"><div class="ic">📋</div><h3>De l'administratif le soir</h3><p>Devis, relances, plannings… Des heures passées après le chantier au lieu d'être chez vous.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFRES -->
+<section class="offres" id="offres">
+  <div class="wrap">
+    <div class="center">
+      <span class="tag">Nos solutions</span>
+      <h2>Simple à mettre en place, sans changer vos habitudes</h2>
+    </div>
+    <div class="offres-grid">
+      <div class="offre star">
+        <div class="pour">Chauffagistes</div>
+        <h3>Relance Entretien</h3>
+        <p>Vos clients reçoivent un rappel à votre nom un mois avant la date anniversaire de leur entretien.</p>
+        <div class="prix">79 € <small>/ mois</small></div>
+        <div class="prix-note">Mise en place offerte</div>
+        <ul>
+          <li>SMS et e-mail de relance à votre nom</li>
+          <li>Une page de prise de rendez-vous à votre nom</li>
+          <li>Un rappel envoyé au client la veille</li>
+          <li>On saisit votre fichier clients pour vous (tableau, logiciel ou cahier)</li>
+          <li>Un compte rendu chaque mois : relances envoyées, rendez-vous pris</li>
+          <li>Jusqu'à 500 clients relancés par an</li>
+          <li>Engagement 3 mois, puis résiliable à tout moment</li>
+        </ul>
+        <a href="#contact" class="btn">Je veux remplir mon planning</a>
+      </div>
+      <div class="offre">
+        <div class="pour">Tous les artisans</div>
+        <h3>Agent Vocal</h3>
+        <p>Un assistant téléphonique qui répond à vos appels quand vous êtes sur chantier.</p>
+        <div class="prix" style="font-size:34px">Sur devis</div>
+        <div class="prix-note">&nbsp;</div>
+        <ul>
+          <li>Décroche quand vous ne pouvez pas</li>
+          <li>Note la demande et les coordonnées du client</li>
+          <li>Propose un rendez-vous</li>
+          <li>Vous transmet un résumé de chaque appel</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">En savoir plus</a>
+      </div>
+      <div class="offre">
+        <div class="pour">Tous les artisans</div>
+        <h3>Automatisation sur mesure</h3>
+        <p>Des outils IA construits autour de votre façon de travailler.</p>
+        <div class="prix" style="font-size:34px"><small>à partir de</small> 1 500 €</div>
+        <div class="prix-note">&nbsp;</div>
+        <ul>
+          <li>Relance des devis non signés</li>
+          <li>Demandes d'avis Google après intervention</li>
+          <li>Suivi des factures impayées</li>
+          <li>Et ce qui vous fait perdre du temps au quotidien</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Parlons de votre besoin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCUL -->
+<section>
+  <div class="wrap calcul-grid">
+    <div>
+      <span class="tag">Le calcul</span>
+      <h2 class="section-title">Le service se rembourse dès le premier client récupéré</h2>
+      <p>Un entretien de chaudière se facture en général entre 100 et 150 €. Chaque client qui revient grâce à la relance, c'est du chiffre d'affaires que vous auriez perdu, et un client qui reste chez vous les années suivantes.</p>
+    </div>
+    <div class="calcul-box">
+      <p>Abonnement : 79 € par mois</p>
+      <p class="big"><span>1 entretien récupéré</span><br>par mois suffit</p>
+      <p>Tout le reste, c'est du chiffre d'affaires en plus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTHODE -->
+<section class="etapes" id="methode">
+  <div class="wrap">
+    <div class="center">
+      <span class="tag">Comment ça marche</span>
+      <h2>Opérationnel en 15 jours, sans prise de tête</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Appel découverte</h3><p>20 minutes pour comprendre votre activité, et une démo en direct sur votre propre téléphone.</p></div>
+      <div class="step"><h3>Vous nous confiez vos clients</h3><p>Avec la date du dernier entretien. On s'occupe de la saisie.</p></div>
+      <div class="step"><h3>On branche vos créneaux</h3><p>Sur votre agenda Google, ou vous validez chaque rendez-vous d'un clic par SMS.</p></div>
+      <div class="step"><h3>Les rendez-vous arrivent</h3><p>Et chaque mois, un compte rendu de ce que la relance vous a rapporté.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DUO -->
+<section id="duo">
+  <div class="wrap duo-grid">
+    <div class="duo-visual" aria-hidden="true">
+      <div class="portrait"><div>Charlotte<small>Votre interlocutrice</small></div></div>
+      <div class="portrait"><div>Pascale<small>Conception technique</small></div></div>
+    </div>
+    <div>
+      <span class="tag">Qui sommes-nous</span>
+      <h2 class="section-title">Une mère et sa fille, au service des artisans</h2>
+      <p>Ogexia, c'est Charlotte et Pascale. Charlotte est votre interlocutrice : elle écoute vos besoins et vous accompagne du premier appel au suivi. Pascale, sa mère, conçoit et met en place chaque solution.</p>
+      <p>Nous avons créé Ogexia pour une raison simple : vous faites un métier exigeant, et chaque client oublié ou chaque appel manqué, c'est de l'argent et du temps en moins. L'IA peut régler ça, à condition qu'elle soit simple et pensée pour le terrain.</p>
+      <p>Basées près de Lens, dans le Pas-de-Calais, nous accompagnons les artisans partout en France.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="center">
+      <span class="tag">Questions fréquentes</span>
+      <h2>Vous vous demandez sûrement…</h2>
+    </div>
+    <div class="faq-list">
+      <details><summary>Je ne suis pas à l'aise avec l'informatique, c'est compliqué ?</summary><p>Non. On s'occupe de toute l'installation, y compris la saisie de votre fichier clients. Vous, vous recevez simplement les rendez-vous.</p></details>
+      <details><summary>Pourquoi un engagement de 3 mois ?</summary><p>Parce qu'un mois ne suffit pas à juger : les entretiens tombent à des dates différentes selon vos clients. Sur 3 mois, vous voyez clairement combien de rendez-vous la relance vous a apportés. Ensuite, c'est résiliable à tout moment.</p></details>
+      <details><summary>Mon fichier clients est sur un cahier, ça marche quand même ?</summary><p>Oui. Tableau, export de votre logiciel ou cahier papier : on s'occupe de la saisie.</p></details>
+      <details><summary>Je n'ai pas d'agenda Google, comment arrivent les rendez-vous ?</summary><p>Le client choisit parmi les plages que vous nous indiquez (par exemple mardi et jeudi matin). Vous recevez un SMS et confirmez d'un clic, ou proposez une autre heure. Si vous avez un agenda Google, le rendez-vous peut même s'y inscrire tout seul.</p></details>
+      <details><summary>Et les données de mes clients ?</summary><p>Nous ne contactons que vos propres clients, en semaine et en journée. Chacun peut se désinscrire à tout moment. Les données ne sont jamais revendues et sont traitées dans le respect du RGPD.</p></details>
+      <details><summary>Je ne suis pas chauffagiste, c'est pour moi aussi ?</summary><p>Oui. La relance d'entretien concerne surtout les chauffagistes, mais l'agent vocal et les automatisations sur mesure s'adaptent à tous les corps de métier.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>On en parle 20 minutes ?</h2>
+      <p>Un appel gratuit pour voir ce que la relance peut vous rapporter. On vous montre la démo en direct, sur votre propre téléphone.</p>
+      <a href="https://calendly.com/duquesnecharlotte5/appel-decouverte" class="btn" target="_blank" rel="noopener">Réserver mon créneau</a>
+      <div class="contact-infos"><a href="mailto:charlotte.d@ogexia.fr">charlotte.d@ogexia.fr</a> · <a href="tel:+33609371369">06 09 37 13 69</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Ogexia — Relance d'entretien et automatisation IA pour les artisans</span>
+    <span><a href="mentions-legales.html">Mentions légales & confidentialité</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
