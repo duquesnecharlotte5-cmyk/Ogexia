@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Démo — Relance d'entretien pour chauffagistes | Ogexia</title>
+<meta name="description" content="Ce que reçoivent vos clients avec la relance d'entretien Ogexia : un SMS à votre nom, un créneau choisi en un clic, et le rendez-vous chez vous.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--orange:#e8501f;--orange-dark:#c43f12;--orange-pale:#fff1ea;--noir:#1c1c1e;--texte:#3a3a3d;--gris:#6e6e73;--gris-clair:#f2f2f2;--ligne:#e3e3e3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;color:var(--texte);background:#fff;line-height:1.6;font-size:17px}
+  h1,h2,h3{font-family:'Archivo',sans-serif;color:var(--noir);line-height:1.15}
+  a{color:inherit}
+  .topbar{height:6px;background:var(--orange)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;height:68px;border-bottom:1px solid var(--ligne)}
+  .logo{font-family:'Archivo',sans-serif;font-weight:900;font-size:24px;letter-spacing:.04em;text-decoration:none;color:var(--noir)}
+  .logo span{color:var(--orange)}
+  header small{color:var(--gris);font-size:14px}
+  .intro{padding:56px 0 30px;max-width:760px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:12px}
+  .intro h1{font-size:clamp(30px,4.4vw,46px);font-weight:900;margin-bottom:16px}
+  .intro p{font-size:18px}
+  .screens{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:20px 0 50px}
+  .step{display:flex;flex-direction:column}
+  .phone{background:var(--noir);border-radius:30px;padding:10px;margin-bottom:16px}
+  .screen{background:#fff;border-radius:22px;padding:16px 14px;min-height:345px;font-size:14px}
+  .screen .from{text-align:center;font-size:12px;color:var(--gris);margin-bottom:12px}
+  .screen .from b{display:block;color:var(--noir);font-size:14px}
+  .bubble{background:var(--gris-clair);border-radius:16px 16px 16px 4px;padding:11px 13px}
+  .bubble a{color:#1a6fd6;text-decoration:underline}
+  .slot{display:block;border:1.5px solid var(--orange);color:var(--orange);font-weight:600;border-radius:10px;padding:9px;text-align:center;margin-top:8px}
+  .slot.on{background:var(--orange);color:#fff}
+  .muted{color:var(--gris);font-size:12.5px;margin-top:10px;text-align:center}
+  .ok{text-align:center;padding-top:20px}
+  .ok .check{width:48px;height:48px;border-radius:50%;background:#2e9d58;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .ok b{color:var(--noir);display:block;font-size:16px;margin-bottom:6px}
+  .alert{background:var(--orange-pale);border-left:4px solid var(--orange);border-radius:8px;padding:12px}
+  .alert b{color:var(--orange)}
+  .num{font-family:'Archivo',sans-serif;font-weight:900;color:var(--orange);font-size:30px;line-height:1}
+  .step p{margin-top:6px;font-size:15.5px}
+  .step .who{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gris);font-weight:600;margin-top:4px}
+  .note{background:var(--gris-clair);padding:18px 20px;border-radius:10px;font-size:15px;margin-bottom:60px}
+  .bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;padding-bottom:70px}
+  .bottom h2{font-size:26px;margin-bottom:14px}
+  .bottom ul{list-style:none}
+  .bottom li{padding:6px 0 6px 26px;position:relative;font-size:15.5px}
+  .bottom li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:800}
+  .price{border:2px solid var(--noir);border-radius:12px;padding:28px}
+  .price .big{font-family:'Archivo',sans-serif;font-weight:900;font-size:52px;color:var(--noir);line-height:1}
+  .price .big small{font-family:'Inter',sans-serif;font-size:16px;color:var(--gris);font-weight:500}
+  .price .calc{background:var(--orange-pale);border-left:4px solid var(--orange);padding:12px 14px;margin:16px 0;font-size:15px}
+  .btn{display:block;text-align:center;background:var(--orange);color:#fff;text-decoration:none;padding:14px;border-radius:8px;font-weight:600;margin-top:16px}
+  .btn:hover{background:var(--orange-dark)}
+  .contact{font-size:14.5px;margin-top:12px;text-align:center}
+  footer{border-top:1px solid var(--ligne);padding:26px 0;font-size:14px;color:var(--gris)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media(max-width:900px){.screens{grid-template-columns:1fr 1fr}.bottom{grid-template-columns:1fr}}
+  @media(max-width:520px){.screens{grid-template-columns:1fr}.phone{max-width:300px;margin-left:auto;margin-right:auto}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<header><div class="wrap"><a href="index.html" class="logo">OGEXIA<span>.</span></a><small>Relance d'entretien pour chauffagistes</small></div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <span class="tag">La démo en 4 écrans</span>
+    <h1>Voici ce que recevraient vos clients, à votre nom.</h1>
+    <p>Un mois avant la date anniversaire, chacun de vos clients est relancé automatiquement. Il prend rendez-vous seul, en un clic, et vous êtes prévenu. Vous n'avez plus à courir après vos clients.</p>
+  </section>
+
+  <section class="screens">
+    <div class="step">
+      <div class="phone"><div class="screen">
+        <div class="from"><b>Votre entreprise</b>Mardi 5 janvier, 10:02</div>
+        <div class="bubble">Bonjour Martine, l'entretien annuel de votre chaudière arrive à échéance le 15 février. Votre entreprise vous propose 3 créneaux : <a>choisir mon créneau</a></div>
+      </div></div>
+      <span class="num">1</span>
+      <p>Votre client reçoit un SMS à votre nom, un mois avant la date.</p>
+      <span class="who">Sur le portable de votre client</span>
+    </div>
+    <div class="step">
+      <div class="phone"><div class="screen">
+        <div class="from"><b>Votre entreprise</b>Entretien annuel de chaudière</div>
+        <div>Bonjour Martine, choisissez le créneau qui vous convient :</div>
+        <span class="slot">Mardi 12 janvier à 9 h</span>
+        <span class="slot">Mercredi 13 janvier à 14 h</span>
+        <span class="slot on">Jeudi 14 janvier à 10 h 30</span>
+        <div class="muted">Aucun créneau ne convient ? Appelez directement votre entreprise.</div>
+      </div></div>
+      <span class="num">2</span>
+      <p>Il ouvre le lien et voit vos créneaux libres.</p>
+      <span class="who">Sur le portable de votre client</span>
+    </div>
+    <div class="step">
+      <div class="phone"><div class="screen ok">
+        <div class="check">✓</div>
+        <b>C'est noté, merci Martine&nbsp;!</b>
+        Rendez-vous confirmé :<br><strong>jeudi 14 janvier à 10 h 30</strong>
+        <div class="muted">Votre entreprise vous attend. Vous recevrez un rappel la veille.</div>
+      </div></div>
+      <span class="num">3</span>
+      <p>Il choisit : le rendez-vous est confirmé, avec un rappel la veille.</p>
+      <span class="who">Sur le portable de votre client</span>
+    </div>
+    <div class="step">
+      <div class="phone"><div class="screen">
+        <div class="from"><b>OGEXIA</b>Mardi 5 janvier, 10:06</div>
+        <div class="alert"><b>Nouveau RDV entretien chaudière</b><br>Martine a choisi le jeudi 14 janvier à 10 h 30. C'est noté, vous n'avez rien à faire.</div>
+      </div></div>
+      <span class="num">4</span>
+      <p>Vous recevez le rendez-vous, sans avoir passé un seul appel.</p>
+      <span class="who">Sur votre portable</span>
+    </div>
+  </section>
+
+  <p class="note">Avec un agenda Google, le rendez-vous s'y inscrit tout seul. Sinon, vous le validez d'un simple clic depuis le SMS. Écrans d'exemple, reproduits d'un essai réel. Les textes sont adaptés à votre façon de parler à vos clients.</p>
+
+  <section class="bottom">
+    <div>
+      <h2>Ce qui est compris</h2>
+      <ul>
+        <li>La mise en place et la saisie de votre fichier clients (tableau, logiciel ou cahier)</li>
+        <li>Les SMS et e-mails de relance à votre nom, et le rappel la veille</li>
+        <li>Une page de prise de rendez-vous à votre nom</li>
+        <li>Un compte rendu chaque mois : relances envoyées, rendez-vous pris</li>
+        <li>Le respect des règles : seulement vos clients, désinscription possible à tout moment, envois en semaine et en journée</li>
+      </ul>
+    </div>
+    <div class="price">
+      <div class="big">79 € <small>/ mois</small></div>
+      <p>Mise en place offerte. Jusqu'à 500 clients relancés par an. Engagement 3 mois, puis résiliable à tout moment.</p>
+      <div class="calc">Un entretien se facture en général entre 100 et 150 €. <strong>1 entretien récupéré par mois suffit à payer le service.</strong></div>
+      <p><strong>Le voir sur votre propre portable ?</strong> 5 minutes au téléphone : je vous envoie le SMS et vous testez vous-même.</p>
+      <a class="btn" href="https://calendly.com/duquesnecharlotte5/appel-decouverte" target="_blank" rel="noopener">Réserver 10 minutes</a>
+      <div class="contact">Charlotte · <a href="tel:+33609371369">06 09 37 13 69</a> · <a href="mailto:charlotte.d@ogexia.fr">charlotte.d@ogexia.fr</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Ogexia — <a href="index.html">ogexia.fr</a></span><a href="mentions-legales.html">Mentions légales & confidentialité</a></div></footer>
+</body>
+</html>
