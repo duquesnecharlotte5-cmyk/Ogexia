@@ -100,7 +100,11 @@
   .portrait{flex:1;aspect-ratio:3/4;border-radius:12px;background:var(--anthracite);display:flex;align-items:flex-end;padding:22px;color:#fff;font-family:'Archivo',sans-serif;font-size:22px;font-weight:800;position:relative;overflow:hidden}
   .portrait::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--orange)}
   .portrait small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:14px;opacity:.75}
-  .portrait:nth-child(2){margin-top:50px;background:#45454a}
+  .portrait{background-size:cover;background-position:center top}
+  .portrait::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.65) 100%)}
+  .portrait > div{position:relative;z-index:1}
+  .portrait.charlotte{background-image:url('charlotte.jpg')}
+  .portrait.pascale{background-image:url('pascale.jpg');margin-top:50px}
   #duo p{margin-bottom:16px}
 
   /* FAQ */
@@ -285,9 +289,9 @@
 <!-- DUO -->
 <section id="duo">
   <div class="wrap duo-grid">
-    <div class="duo-visual" aria-hidden="true">
-      <div class="portrait"><div>Charlotte<small>Votre interlocutrice</small></div></div>
-      <div class="portrait"><div>Pascale<small>Conception technique</small></div></div>
+    <div class="duo-visual">
+      <div class="portrait charlotte" role="img" aria-label="Charlotte Duquesne"><div>Charlotte<small>Votre interlocutrice</small></div></div>
+      <div class="portrait pascale" role="img" aria-label="Pascale"><div>Pascale<small>Conception technique</small></div></div>
     </div>
     <div>
       <span class="tag">Qui sommes-nous</span>
